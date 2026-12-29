@@ -1,0 +1,118 @@
+.photos {
+  --photo-size: clamp(82px, 11vw, 100px);
+  padding-right: 8px;
+  isolation: isolate;
+}
+.photos button {
+  position: relative;
+  container-type: inline-size;
+  width: calc(var(--photo-size) + 10px);
+  background: white;
+  padding: 5px 5px 11px;
+  box-shadow:
+    0 3px 9px #0003,
+    0 0 1px #0004;
+  transform: rotate(var(--r)) translateY(var(--y, 0));
+  transition:
+    transform 0.27s,
+    box-shadow 0.27s;
+}
+.photos button:first-child {
+  --r: -10deg;
+  --x: -10px;
+  z-index: 1;
+}
+.photos button:nth-child(2) {
+  --r: 4deg;
+  --y: 8px;
+  margin: 0 -18px;
+}
+.photos button:last-child {
+  --r: 10deg;
+  --x: 10px;
+  z-index: 1;
+}
+.photos img {
+  display: block;
+  width: var(--photo-size);
+}
+.photos button:is(:hover, :focus-visible) {
+  transform: translate(var(--x, 0px), -14px) scale(1.14);
+  z-index: 3;
+  box-shadow: 0 9px 18px #0003;
+}
+.print-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 3px 5px 6px;
+  background: white;
+  color: #25282c;
+  font: 500 9.2cqw/1.2 Geist, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.print-caption span {
+  color: #596579;
+  font: 0.9em var(--mono);
+}
+
+.photos button:is(:hover, :focus-visible) .print-caption {
+  opacity: 1;
+  transform: translateY(calc(100% - 11px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .print-caption {
+    transition: opacity 160ms, transform 220ms ease-out;
+  }
+}
+
+dialog img {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 110px);
+  object-fit: contain;
+}
+dialog {
+  width: min(80vw, 70vh, 646px);
+  border: none;
+  padding: 12px 12px 0;
+  background: white;
+  color: #161616;
+}
+dialog::backdrop {
+  background: #080b0ccc;
+}
+dialog button {
+  font-size: 24px;
+  width: 44px;
+  height: 46px;
+}
+dialog span {
+  flex: 1;
+  text-align: center;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.photos button {
+  border-radius: 2px;
+}
+.photos img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+dialog[open] {
+  animation: enlarge 0.22s ease-out;
+}
+@keyframes enlarge {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(12px);
+  }
+}

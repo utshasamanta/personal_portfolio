@@ -1,0 +1,93 @@
+.routes {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--accent);
+  --wash: color-mix(in srgb, var(--accent) 9%, transparent);
+  background:
+    radial-gradient(ellipse 32% 42% at 100% 8%, var(--wash), transparent),
+    radial-gradient(ellipse 25% 34% at 0% 95%, var(--wash), transparent);
+  background-color: var(--bg);
+
+}
+
+.routes svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+}
+
+.routes path {
+  vector-effect: non-scaling-stroke;
+}
+
+.routes .track {
+  opacity: 0.19;
+}
+
+.routes .packet {
+  stroke-width: 4.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 333.323;
+  animation: transit 36s linear -4s infinite;
+}
+
+.routes g:last-child .packet {
+  stroke-dasharray: 0.01 499.99;
+  animation: transit 28s linear -9s infinite reverse;
+}
+
+@keyframes transit {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+/* Soften only the artwork underneath the reading column. */
+.routes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent max(2%, 50% - 450px),
+    black max(12%, 50% - 320px),
+    black min(88%, 50% + 320px),
+    transparent min(98%, 50% + 450px)
+  );
+}
+
+.registration {
+  position: absolute;
+  width: 64px;
+  height: 48px;
+  background: radial-gradient(currentColor 1px, transparent 1.3px) 0 0 / 16px 16px;
+  opacity: 0.34;
+}
+
+.registration:first-of-type {
+  left: 2vw;
+  bottom: 8%;
+}
+
+.registration:last-of-type {
+  right: 2vw;
+  top: 23%;
+}
+
+@media (max-width: 960px) {
+  .registration {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routes .packet,
+  .routes g:last-child .packet {
+    animation-play-state: paused;
+  }
+}
