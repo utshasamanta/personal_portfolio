@@ -1,0 +1,228 @@
+header,
+.links,
+nav,
+footer,
+dialog div,
+.photos,
+.links a {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+dialog div {
+  justify-content: space-between;
+}
+header {
+  color: var(--soft);
+  margin-bottom: 74px;
+}
+.links {
+  gap: 30px;
+  margin: 30px 0 22px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.links a {
+  gap: 9px;
+}
+.links img,
+.links svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+.links img {
+  filter: brightness(0);
+}
+.dark .links img {
+  filter: brightness(0) invert(1);
+}
+.links svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.links b {
+  background: var(--ink);
+  color: var(--bg);
+  font: bold 16px/20px Arial;
+  width: 20px;
+  text-align: center;
+  border-radius: 2px;
+}
+#theme {
+  margin-left: auto;
+  padding: 6px;
+}
+.dark #theme {
+  color: #ffda86;
+}
+nav {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  gap: 36px;
+  border-bottom: 1px solid var(--line);
+  z-index: 4;
+  font: 500 14px var(--mono);
+  color: var(--soft);
+}
+nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+
+nav a {
+  position: relative;
+  padding: 12px 3px 14px;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+}
+nav a:is(:hover, :focus-visible)::after {
+  transform: scaleX(0.4);
+}
+nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+nav [aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a::after {
+    transition: transform 200ms ease-out;
+  }
+
+  nav a,
+  .links a,
+  #theme {
+    transition: color 160ms ease, transform 180ms ease;
+  }
+
+  .links a:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+  }
+
+  #theme:is(:hover, :focus-visible) {
+    transform: rotate(15deg);
+  }
+}
+
+section {
+  margin-top: 32px;
+}
+footer {
+  color: var(--soft);
+  font-size: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+}
+footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+}
+header {
+  font-size: 17px;
+}
+header {
+  color: color-mix(in srgb, var(--soft) 68%, var(--ink));
+}
+footer,
+dialog span {
+  font-size: 13px;
+}
+
+.entry {
+  position: relative;
+  padding: 19px 0;
+  font-size: 16px;
+}
+
+.entry + .entry::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid var(--line);
+}
+
+.entry-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.entry-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.entry-heading > :nth-child(even) {
+  text-align: right;
+}
+
+.entry-heading a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.entry-heading a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.entry p {
+  margin: 7px 0 0;
+}
+
+#experience .entry p,
+#projects .entry p {
+  margin-top: 12px;
+}
+
+.entry .tools {
+  color: var(--soft);
+  font-size: 14px;
+  text-wrap: pretty;
+}
+
+.skills {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+
+.skills > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills dt {
+  font: 500 14px/1.5 var(--mono);
+}
+
+.skills dd {
+  margin: 0;
+}
